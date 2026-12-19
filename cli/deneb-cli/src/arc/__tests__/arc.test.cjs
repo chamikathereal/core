@@ -162,6 +162,18 @@ test('scanner detects Next.js App Router, TypeScript, and Tailwind', () => {
   assert.ok(profile.architectureFingerprint);
 });
 
+test('scanner reports mixed only when application source includes JavaScript', () => {
+  const dir = copyFixture();
+  try {
+    assert.equal(scanProject(dir).language, 'typescript');
+    fs.writeFileSync(path.join(dir, 'src', 'components', 'Legacy.jsx'),
+      'export default function Legacy() { return <p>Legacy</p>; }\n');
+    assert.equal(scanProject(dir).language, 'mixed');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('field paths are semantic and stable', () => {
   const used = new Set();
   const a = buildFieldPath({ scope: 'home', section: 'hero', field: 'title', used });
@@ -4065,4 +4077,21 @@ test('ARC auto-editability fixer handles multi-industry card collections (books,
   assert.ok(keys.includes('author'));
   assert.ok(keys.includes('price'));
 });
+
+test('ARC recognizes theme toggles, stars, quotes, and reset icons as utility/decorative icons', () => {
+  const { isUtilityIcon, isFeatureIcon } = require('../adapters.cjs');
+  const { isStaticSkipText } = require('../semantic.cjs');
+
+  const decorativeIcons = ['Sun', 'Moon', 'Sparkles', 'Quote', 'Star', 'RotateCcw', 'RefreshCw'];
+  for (const name of decorativeIcons) {
+    assert.equal(isUtilityIcon(name), true, `${name} should be recognized as utility/decorative icon`);
+    assert.equal(isFeatureIcon(name, 'lucide-react'), false, `${name} should not be classified as feature icon`);
+  }
+
+  assert.equal(isStaticSkipText('Theme Mode'), true);
+  assert.equal(isStaticSkipText('Toggle theme'), true);
+  assert.equal(isStaticSkipText('Dark'), true);
+  assert.equal(isStaticSkipText('Light'), true);
+});
+
 
