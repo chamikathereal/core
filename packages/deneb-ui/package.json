@@ -28,7 +28,7 @@
     "postinstall": "node ./scripts/setup-fonts.cjs",
     "prepublishOnly": "npm run build",
     "predev": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
-    "prebuild": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
+    "prebuild": "node ../../scripts/security-guard.mjs && node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
     "prestart": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\""
   },
   "keywords": [

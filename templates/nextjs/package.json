@@ -13,8 +13,8 @@
     "package:template": "deneb package .",
     "update:deneb": "deneb update",
     "fonts:install": "deneb fonts install .",
-    "predev": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
-    "prebuild": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
+    "predev": "node ../../scripts/security-guard.mjs && node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
+    "prebuild": "node ../../scripts/security-guard.mjs && node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\"",
     "prestart": "node -e \"try{for(let d='.',i=0;i<4;i++){let p=require('path').resolve(d,'scripts/security-guard.js');if(require('fs').existsSync(p)){require(p);break;}d+='/..';}}catch(_){}\""
   },
   "dependencies": {
