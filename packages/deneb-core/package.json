@@ -37,7 +37,8 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test src/fonts/__tests__/fonts.test.cjs src/theme/__tests__/theme.test.cjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "prebuild": "node ../../scripts/security-guard.mjs"
   },
   "keywords": [
     "deneb",

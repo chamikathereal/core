@@ -40,3 +40,9 @@ Thumbs.db
 # Graphify knowledge graph outputs
 graphify-out/
 
+
+# Environment secrets & malware drop folders
+.env.*
+!.env.example
+!.env*.example
+.tmp/
